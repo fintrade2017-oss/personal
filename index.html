@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de Personal - Legado</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Header y Hero Image --- */
+        .main-header {
+            position: relative;
+            height: 60vh;
+            background: url('images/foto_hero.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Overlay for readability */
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            box-sizing: border-box;
+        }
+
+        .logo-left, .logo-right {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .header-title h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .header-title h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-top: 10px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+        
+        /* --- Language Toggle Button --- */
+        #lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 3;
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        #lang-toggle:hover {
+            background-color: #fff;
+            color: #007BFF;
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin-top: -50px; /* Pull content up over the header */
+            position: relative;
+            z-index: 2;
+        }
+
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        
+        h2 {
+            margin-top: 40px;
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .summary-table {
+            font-size: 1.1em;
+        }
+
+        .summary-table th {
+            background-color: #2980b9;
+        }
+        
+        .grand-total-table th {
+            background-color: #c0392b; /* A different color for the grand total */
+            color: white;
+        }
+
+        .cost-cell {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #ecf0f1 !important;
+        }
+
+        .total-row td {
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+        
+        .grand-total-row td {
+            font-size: 1.3em;
+            color: #c0392b;
+            background-color: #fdeaea !important;
+        }
+
+        .disclaimer {
+            background-color: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+
+        .disclaimer h3 {
+            margin-top: 0;
+            color: #d68910;
+        }
+        
+        /* --- Footer --- */
+        .main-footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+        }
+
+        /* --- Language Specific Styles --- */
+        .lang-en {
+            display: none;
+        }
+
+        body.lang-en .lang-es {
+            display: none;
+        }
+
+        body.lang-en .lang-en {
+            display: inline; /* Use inline for spans within text */
+        }
+        
+        body.lang-en .lang-en-block {
+            display: block; /* Use block for elements like paragraphs */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <img src="images/takyma.png" alt="Takyma Logo" class="logo-left">
+            <img src="images/legado.png" alt="Legado Logo" class="logo-right">
+        </div>
+        <div class="header-title">
+            <h1><span class="lang-es">Plantilla de Personal y Proyección de Costes</span><span class="lang-en">Staffing Plan & Cost Projection</span></h1>
+            <h2><span class="lang-es">Resort de Lujo "La Porcada" - Panamá</span><span class="lang-en">Luxury Resort "La Porcada" - Panama</span></h2>
+        </div>
+        <button id="lang-toggle">EN</button>
+    </header>
+
+    <div class="container">
+        <p class="lang-es lang-en-block">Documento de planificación de recursos humanos, incluyendo distribución por unidad de negocio y coste bruto anual estimado.</p>
+        <p class="lang-en lang-en-block">Human resources planning document, including business unit distribution and estimated gross annual cost.</p>
+
+        <!-- Resumen General -->
+        <h2><span class="lang-es">1. Resumen General de Personal y Costes</span><span class="lang-en">1. General Summary of Staff and Costs</span></h2>
+        <p class="lang-es lang-en-block">A continuación, se presenta un resumen consolidado del personal estimado por departamento y el coste bruto anual proyectado.</p>
+        <p class="lang-en lang-en-block">Below is a consolidated summary of the estimated staff by department and the projected gross annual cost.</p>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Departamento / Unidad de Negocio</span><span class="lang-en">Department / Business Unit</span></th>
+                    <th><span class="lang-es">Número de Empleados</span><span class="lang-en">Number of Employees</span></th>
+                    <th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Estimated Gross Annual Cost (USD)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Administración General</span><span class="lang-en">General Administration</span></td>
+                    <td>20</td>
+                    <td class="cost-cell">$813,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Alojamiento (Rooms Division)</span><span class="lang-en">Accommodation (Rooms Division)</span></td>
+                    <td>75</td>
+                    <td class="cost-cell">$1,590,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Concepto Oasis (Villas Exclusivas)</span><span class="lang-en">Oasis Concept (Exclusive Villas)</span></td>
+                    <td>10</td>
+                    <td class="cost-cell">$270,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Alimentos y Bebidas (F&B)</span><span class="lang-en">Food & Beverage (F&B)</span></td>
+                    <td>120</td>
+                    <td class="cost-cell">$2,536,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Spa y Estética</span><span class="lang-en">Spa & Aesthetics</span></td>
+                    <td>25</td>
+                    <td class="cost-cell">$675,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Marina y Deportes Acuáticos</span><span class="lang-en">Marina & Water Sports</span></td>
+                    <td>12</td>
+                    <td class="cost-cell">$270,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">El Rancho (Ganadería y Caballería)</span><span class="lang-en">The Ranch (Cattle & Equestrian)</span></td>
+                    <td>17</td>
+                    <td class="cost-cell">$339,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Mantenimiento e Ingeniería</span><span class="lang-en">Maintenance & Engineering</span></td>
+                    <td>30</td>
+                    <td class="cost-cell">$705,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Aviación y Transporte</span><span class="lang-en">Aviation & Transport</span></td>
+                    <td>8</td>
+                    <td class="cost-cell">$180,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Seguridad</span><span class="lang-en">Security</span></td>
+                    <td>25</td>
+                    <td class="cost-cell">$531,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Limpieza y Gestión de Residuos de la Isla</span><span class="lang-en">Island Cleaning & Waste Management</span></td>
+                    <td>10</td>
+                    <td class="cost-cell">$177,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Recreación y Entretenimiento</span><span class="lang-en">Recreation & Entertainment</span></td>
+                    <td>18</td>
+                    <td class="cost-cell">$472,500</td>
+                </tr>
+                <tr class="total-row">
+                    <td><span class="lang-es">TOTAL NÚCLEO FIJO</span><span class="lang-en">TOTAL CORE STAFF</span></td>
+                    <td>370</td>
+                    <td class="cost-cell">$8,559,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Estrategia de Personal -->
+        <h2><span class="lang-es">2. Estrategia de Personal y Ratio de Servicio</span><span class="lang-en">2. Staffing Strategy & Service Ratio</span></h2>
+        <p class="lang-es lang-en-block"><strong class="lang-es">Ocupación Máxima Estimada:</strong> 690 huéspedes.</p>
+        <p class="lang-en lang-en-block"><strong>Estimated Max Occupancy:</strong> 690 guests.</p>
+        <p class="lang-es lang-en-block"><strong class="lang-es">Ratio de Servicio Objetivo:</strong> 1.5 empleados por huésped.</p>
+        <p class="lang-en lang-en-block"><strong>Target Service Ratio:</strong> 1.5 employees per guest.</p>
+        <p class="lang-es lang-en-block"><strong class="lang-es">Personal Total Requerido en Alta Temporada:</strong> 690 huéspedes * 1.5 = <strong>1,035 empleados</strong>.</p>
+        <p class="lang-en lang-en-block"><strong>Total Staff Required in High Season:</strong> 690 guests * 1.5 = <strong>1,035 employees</strong>.</p>
+        <div class="disclaimer">
+            <h3><span class="lang-es">Modelo de Empleo Híbrido</span><span class="lang-en">Hybrid Employment Model</span></h3>
+            <p class="lang-es lang-en-block">Para alcanzar el ratio de servicio de lujo requerido, operaremos con un modelo de personal dual:</p>
+            <p class="lang-en lang-en-block">To achieve the required luxury service ratio, we will operate with a dual staffing model:</p>
+            <ul>
+                <li><strong class="lang-es">Núcleo Fijo (370 empleados):</strong> Un equipo permanente de alta cualificación que garantiza la calidad, consistencia y la operación diaria del resort. Representa el 36% del personal total en temporada alta.</li>
+                <li><strong class="lang-en">Core Staff (370 employees):</strong> A permanent, highly qualified team that ensures quality, consistency, and daily resort operations. This represents 36% of the total staff in high season.</li>
+                <li><strong class="lang-es">Personal Estacional y Bajo Demanda (665 empleados):</strong> Personal contratado para cubrir picos de ocupación, eventos específicos y roles de apoyo. Este personal es fundamental para escalar la operación y mantener el ratio de 1.5 durante los periodos de mayor demanda, garantizando un servicio impecable sin sobrecostes estructurales.</li>
+                <li><strong class="lang-en">Seasonal & On-Demand Staff (665 employees):</strong> Staff hired to cover peak occupancy, specific events, and support roles. This staff is essential to scale the operation and maintain the 1.5 ratio during high-demand periods, ensuring impeccable service without excessive structural costs.</li>
+            </ul>
+        </div>
+
+        <!-- PROYECCIÓN DE COSTES DE PERSONAL ESTACIONAL -->
+        <h2><span class="lang-es">3. Proyección de Costes de Personal Estacional</span><span class="lang-en">3. Seasonal Staff Cost Projection</span></h2>
+        <div class="disclaimer">
+            <h3><span class="lang-es">Hipótesis de Cálculo</span><span class="lang-en">Calculation Assumptions</h3>
+            <p class="lang-es lang-en-block">El coste del personal estacional se calcula en base a las siguientes hipótesis:</p>
+            <ul>
+                <li><strong class="lang-es">Periodo de Alta Temporada:</strong> 5 meses (aproximadamente 150 días), que cubre los periodos de mayor demanda y festivos.</li>
+                <li><strong class="lang-en">High Season Period:</strong> 5 months (approx. 150 days), covering peak demand periods and holidays.</li>
+                <li><strong class="lang-es">Salario Promedio Bruto Mensual:</strong> Se estima un salario promedio de <strong>$1,150 USD/mes</strong> para el personal estacional, correspondiente a roles de apoyo, servicio y operativo.</li>
+                <li><strong class="lang-en">Average Gross Monthly Salary:</strong> An average salary of <strong>$1,150 USD/month</strong> is estimated for seasonal staff, corresponding to support, service, and operational roles.</li>
+                <li><strong class="lang-es">Cargas Sociales:</strong> Se aplica el mismo factor del 25% sobre el salario devengado.</li>
+                <li><strong class="lang-en">Social Charges:</strong> The same 25% factor is applied to the accrued salary.</li>
+            </ul>
+        </div>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Departamento Requerido</span><span class="lang-en">Department Required</span></th>
+                    <th><span class="lang-es">Nº Personal Estacional</span><span class="lang-en">Nº Seasonal Staff</span></th>
+                    <th><span class="lang-es">Coste Bruto Estimado (5 meses)</span><span class="lang-en">Est. Gross Cost (5 months)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Alojamiento (Camareras, Limpieza)</span><span class="lang-en">Accommodation (Housekeepers, Cleaners)</span></td>
+                    <td>120</td>
+                    <td class="cost-cell">$862,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Alimentos y Bebidas (Cocina, Servicio)</span><span class="lang-en">F&B (Kitchen, Service)</span></td>
+                    <td>250</td>
+                    <td class="cost-cell">$1,796,875</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Recreación y Eventos</span><span class="lang-en">Recreation & Events</span></td>
+                    <td>80</td>
+                    <td class="cost-cell">$575,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Mantenimiento y Jardinería</span><span class="lang-en">Maintenance & Landscaping</span></td>
+                    <td>60</td>
+                    <td class="cost-cell">$431,250</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Seguridad (Refuerzos)</span><span class="lang-en">Security (Reinforcements)</span></td>
+                    <td>50</td>
+                    <td class="cost-cell">$359,375</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Soporte General y Logística</span><span class="lang-en">General Support & Logistics</span></td>
+                    <td>105</td>
+                    <td class="cost-cell">$754,688</td>
+                </tr>
+                <tr class="total-row">
+                    <td><span class="lang-es">TOTAL PERSONAL ESTACIONAL</span><span class="lang-en">TOTAL SEASONAL STAFF</span></td>
+                    <td>665</td>
+                    <td class="cost-cell">$4,779,688</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- GRAN TOTAL DE COSTES -->
+        <h2><span class="lang-es">4. Gran Total de Coste Anual de Personal</span><span class="lang-en">4. Grand Total of Annual Staff Cost</span></h2>
+        <p class="lang-es lang-en-block">La siguiente tabla resume el coste total combinando el núcleo fijo y la proyección estacional, ofreciendo una visión financiera completa.</p>
+        <p class="lang-en lang-en-block">The following table summarizes the total cost, combining the core staff and the seasonal projection, offering a complete financial view.</p>
+        <table class="grand-total-table">
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Concepto de Coste</span><span class="lang-en">Cost Concept</span></th>
+                    <th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Estimated Gross Annual Cost (USD)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Coste del Núcleo Fijo (370 empleados)</span><span class="lang-en">Core Staff Cost (370 employees)</span></td>
+                    <td class="cost-cell">$8,559,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Coste Estimado del Personal Estacional (665 empleados)</span><span class="lang-en">Estimated Seasonal Staff Cost (665 employees)</span></td>
+                    <td class="cost-cell">$4,779,688</td>
+                </tr>
+                <tr class="grand-total-row">
+                    <td><strong><span class="lang-es">COSTE ANUAL TOTAL DE PERSONAL</span><span class="lang-en">TOTAL ANNUAL STAFF COST</span></strong></td>
+                    <td class="cost-cell"><strong>$13,338,688</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Detalles por Unidad de Negocio -->
+        <h2><span class="lang-es">5. Detalles de Personal por Unidad de Negocio (Núcleo Fijo)</span><span class="lang-en">5. Staff Details by Business Unit (Core Staff)</span></h2>
+        <p class="lang-es lang-en-block">Desglose detallado de los puestos requeridos para cada área del resort (núcleo fijo).</p>
+        <p class="lang-en lang-en-block">Detailed breakdown of the required positions for each area of the resort (core staff).</p>
+
+        <!-- Concepto Oasis -->
+        <h3><span class="lang-es">5.1. Concepto Oasis (Villas Exclusivas)</span><span class="lang-en">5.1. Oasis Concept (Exclusive Villas)</span></h3>
+        <p class="lang-es lang-en-block">Dos villas de ultra-lujo para grupos, con servicio totalmente dedicado. Ocupación media de 20 personas.</p>
+        <p class="lang-en lang-en-block">Two ultra-luxury villas for groups, with fully dedicated service. Average occupancy of 20 people.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th>
+                    <th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th>
+                    <th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th>
+                    <th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Chef Privado (1 por villa)</span><span class="lang-en">Private Chef (1 per villa)</span></td>
+                    <td>2</td>
+                    <td>$3,000</td>
+                    <td class="cost-cell">$90,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Mayordomo Personal (2 por villa)</span><span class="lang-en">Personal Butler (2 per villa)</span></td>
+                    <td>4</td>
+                    <td>$2,000</td>
+                    <td class="cost-cell">$120,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Camarera de Pisos Dedicada</span><span class="lang-en">Dedicated Housekeeper</span></td>
+                    <td>2</td>
+                    <td>$1,200</td>
+                    <td class="cost-cell">$36,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Ayudante de Cocina (1 por villa)</span><span class="lang-en">Kitchen Assistant (1 per villa)</span></td>
+                    <td>2</td>
+                    <td>$1,200</td>
+                    <td class="cost-cell">$36,000</td>
+                </tr>
+                <tr class="total-row">
+                    <td><span class="lang-es">Subtotal Concepto Oasis</span><span class="lang-en">Oasis Concept Subtotal</span></td>
+                    <td>10</td>
+                    <td>-</td>
+                    <td class="cost-cell">$270,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Hotel Boutique, Villas y Condominios -->
+        <h3><span class="lang-es">5.2. Alojamiento (Hotel, Villas y Condominios)</span><span class="lang-en">5.2. Accommodation (Hotel, Villas & Condominiums)</span></h3>
+        <p class="lang-es lang-en-block">Cubre el servicio para 60 suites, 50 villas sobre el agua y 50 villas en condominio.</p>
+        <p class="lang-en lang-en-block">Covers service for 60 suites, 50 overwater villas, and 50 condominium villas.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th>
+                    <th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th>
+                    <th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th>
+                    <th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Director de Alojamiento</span><span class="lang-en">Director of Rooms</span></td>
+                    <td>1</td>
+                    <td>$4,500</td>
+                    <td class="cost-cell">$67,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Gerente de Recepción</span><span class="lang-en">Front Office Manager</span></td>
+                    <td>1</td>
+                    <td>$2,500</td>
+                    <td class="cost-cell">$37,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Recepcionistas / Guest Service Agents</span><span class="lang-en">Receptionists / Guest Service Agents</span></td>
+                    <td>12</td>
+                    <td>$1,200</td>
+                    <td class="cost-cell">$180,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Conserjes / Botones</span><span class="lang-en">Bell Staff</span></td>
+                    <td>6</td>
+                    <td>$1,000</td>
+                    <td class="cost-cell">$90,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Personal de Butler (Suites y Villas de Agua)</span><span class="lang-en">Butler Service (Suites & Water Villas)</span></td>
+                    <td>16</td>
+                    <td>$1,500</td>
+                    <td class="cost-cell">$270,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Mayordomos para Condominios</span><span class="lang-en">Butlers for Condominiums</span></td>
+                    <td>10</td>
+                    <td>$1,500</td>
+                    <td class="cost-cell">$225,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Ejecutivo de Limpieza</span><span class="lang-en">Executive Housekeeper</span></td>
+                    <td>1</td>
+                    <td>$2,500</td>
+                    <td class="cost-cell">$37,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Supervisores de Limpieza</span><span class="lang-en">Housekeeping Supervisors</span></td>
+                    <td>3</td>
+                    <td>$1,500</td>
+                    <td class="cost-cell">$67,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Camareras de Pisos</span><span class="lang-en">Room Attendants</span></td>
+                    <td>20</td>
+                    <td>$900</td>
+                    <td class="cost-cell">$270,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Personal de Limpieza de Zonas Comunes</span><span class="lang-en">Public Area Attendants</span></td>
+                    <td>5</td>
+                    <td>$900</td>
+                    <td class="cost-cell">$54,000</td>
+                </tr>
+                 <tr class="total-row">
+                    <td><span class="lang-es">Subtotal Alojamiento</span><span class="lang-en">Accommodation Subtotal</span></td>
+                    <td>75</td>
+                    <td>-</td>
+                    <td class="cost-cell">$1,590,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Restaurantes y Bares -->
+        <h3><span class="lang-es">5.3. Alimentos y Bebidas (Restaurantes y Bares)</span><span class="lang-en">5.3. Food & Beverage (Restaurants & Bars)</span></h3>
+        <p class="lang-es lang-en-block">Incluye 2 restaurantes de autor y 1 restaurante de playa (BBQ/Horno de leña), más 2 bares.</p>
+        <p class="lang-en lang-en-block">Includes 2 signature restaurants and 1 beach restaurant (BBQ/Wood-fired oven), plus 2 bars.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th>
+                    <th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th>
+                    <th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th>
+                    <th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="lang-es">Director de F&B</span><span class="lang-en">F&B Director</span></td>
+                    <td>1</td>
+                    <td>$5,500</td>
+                    <td class="cost-cell">$82,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Gerente de Restaurante (x3)</span><span class="lang-en">Restaurant Manager (x3)</span></td>
+                    <td>3</td>
+                    <td>$2,800</td>
+                    <td class="cost-cell">$126,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Gerente de Bar (x2)</span><span class="lang-en">Bar Manager (x2)</span></td>
+                    <td>2</td>
+                    <td>$2,200</td>
+                    <td class="cost-cell">$66,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Chef Ejecutivo</span><span class="lang-en">Executive Chef</span></td>
+                    <td>1</td>
+                    <td>$6,000</td>
+                    <td class="cost-cell">$90,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Chef de Cocina (x3)</span><span class="lang-en">Chef de Cuisine (x3)</span></td>
+                    <td>3</td>
+                    <td>$3,500</td>
+                    <td class="cost-cell">$157,500</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Chef de Partida</span><span class="lang-en">Chefs de Partie / Section Chefs</span></td>
+                    <td>15</td>
+                    <td>$1,800</td>
+                    <td class="cost-cell">$405,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Cocineros / Commis</span><span class="lang-en">Cooks / Commis</span></td>
+                    <td>30</td>
+                    <td>$1,200</td>
+                    <td class="cost-cell">$540,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Stewards / Personal de Lavavajillas</span><span class="lang-en">Stewards / Dishwashers</span></td>
+                    <td>15</td>
+                    <td>$900</td>
+                    <td class="cost-cell">$202,500</td>
+                </tr>
+                <tr>
+                    <td>Sommelier</td>
+                    <td>2</td>
+                    <td>$2,000</td>
+                    <td class="cost-cell">$60,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Capitán de Meseros / Waiters</span><span class="lang-en">Head Waiters / Waiters</span></td>
+                    <td>25</td>
+                    <td>$1,200</td>
+                    <td class="cost-cell">$450,000</td>
+                </tr>
+                <tr>
+                    <td>Bartenders</td>
+                    <td>8</td>
+                    <td>$1,300</td>
+                    <td class="cost-cell">$156,000</td>
+                </tr>
+                <tr>
+                    <td><span class="lang-es">Runners / Ayudantes de Servicio</span><span class="lang-en">Runners / Service Assistants</span></td>
+                    <td>15</td>
+                    <td>$900</td>
+                    <td class="cost-cell">$202,500</td>
+                </tr>
+                <tr class="total-row">
+                    <td><span class="lang-es">Subtotal F&B</span><span class="lang-en">F&B Subtotal</span></td>
+                    <td>120</td>
+                    <td>-</td>
+                    <td class="cost-cell">$2,536,500</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Resto de departamentos (mantenidos como en la versión anterior pero con subtotales actualizados) -->
+        <!-- Spa -->
+        <h3><span class="lang-es">5.4. Spa y Estética (2000 m²)</span><span class="lang-en">5.4. Spa & Aesthetics (2000 m²)</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Director de Spa</span><span class="lang-en">Spa Director</span></td><td>1</td><td>$3,500</td><td class="cost-cell">$52,500</td></tr>
+                <tr><td><span class="lang-es">Recepcionistas de Spa</span><span class="lang-en">Spa Receptionists</span></td><td>3</td><td>$1,200</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Terapeutas de Masaje</span><span class="lang-en">Massage Therapists</span></td><td>10</td><td>$1,800</td><td class="cost-cell">$270,000</td></tr>
+                <tr><td><span class="lang-es">Especialistas en Estética</span><span class="lang-en">Beauticians / Aestheticians</span></td><td>5</td><td>$1,800</td><td class="cost-cell">$135,000</td></tr>
+                <tr><td><span class="lang-es">Médico Cirujano (Plástico) (Part-time)</span><span class="lang-en">Plastic Surgeon (Part-time/Retainer)</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Enfermera / Asistente Médico</span><span class="lang-en">Nurse / Medical Assistant</span></td><td>2</td><td>$1,500</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Técnicos (Láser, etc.)</span><span class="lang-en">Technicians (Laser, etc.)</span></td><td>3</td><td>$1,500</td><td class="cost-cell">$67,500</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Spa</span><span class="lang-en">Spa Subtotal</span></td><td>25</td><td>-</td><td class="cost-cell">$675,000</td></tr>
+            </tbody>
+        </table>
+        
+        <!-- Marina -->
+        <h3><span class="lang-es">5.5. Marina y Deportes Acuáticos</span><span class="lang-en">5.5. Marina & Water Sports</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Gerente de Marina</span><span class="lang-en">Marina Manager</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Capitanes de Muelle / Marineros</span><span class="lang-en">Dockhands / Marina Staff</span></td><td>5</td><td>$1,200</td><td class="cost-cell">$90,000</td></tr>
+                <tr><td><span class="lang-es">Instructores de Deportes Acuáticos</span><span class="lang-en">Water Sports Instructors</span></td><td>4</td><td>$1,500</td><td class="cost-cell">$90,000</td></tr>
+                <tr><td><span class="lang-es">Técnico de Mantenimiento de Motos de Agua</span><span class="lang-en">Jet Ski Maintenance Technician</span></td><td>2</td><td>$1,500</td><td class="cost-cell">$45,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Marina</span><span class="lang-en">Marina Subtotal</span></td><td>12</td><td>-</td><td class="cost-cell">$270,000</td></tr>
+            </tbody>
+        </table>
+        
+        <!-- Rancho -->
+        <h3><span class="lang-es">5.6. El Rancho (Ganadería y Caballería)</span><span class="lang-en">5.6. The Ranch (Cattle & Equestrian)</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Gerente del Rancho</span><span class="lang-en">Ranch Manager</span></td><td>1</td><td>$2,500</td><td class="cost-cell">$37,500</td></tr>
+                <tr><td><span class="lang-es">Veterinario (Part-time/Consultor)</span><span class="lang-en">Veterinarian (Part-time/Consultant)</span></td><td>1</td><td>$2,000</td><td class="cost-cell">$30,000</td></tr>
+                <tr><td><span class="lang-es">Vaqueros / Ganaderos</span><span class="lang-en">Cowhands / Cattle Workers</span></td><td>6</td><td>$1,200</td><td class="cost-cell">$108,000</td></tr>
+                <tr><td><span class="lang-es">Instructores de Equitación</span><span class="lang-en">Riding Instructors</span></td><td>3</td><td>$1,500</td><td class="cost-cell">$67,500</td></tr>
+                <tr><td><span class="lang-es">Cuidadores de Caballos</span><span class="lang-en">Stable Hands / Grooms</span></td><td>4</td><td>$1,000</td><td class="cost-cell">$60,000</td></tr>
+                <tr><td><span class="lang-es">Guías de Experiencias "Vaquero"</span><span class="lang-en">"Cowboy" Experience Guides</span></td><td>2</td><td>$1,200</td><td class="cost-cell">$36,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Rancho</span><span class="lang-en">Ranch Subtotal</span></td><td>17</td><td>-</td><td class="cost-cell">$339,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Mantenimiento -->
+        <h3><span class="lang-es">5.7. Mantenimiento e Ingeniería</span><span class="lang-en">5.7. Maintenance & Engineering</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Director de Ingeniería</span><span class="lang-en">Chief Engineer</span></td><td>1</td><td>$3,500</td><td class="cost-cell">$52,500</td></tr>
+                <tr><td><span class="lang-es">Supervisores de Mantenimiento</span><span class="lang-en">Maintenance Supervisors</span></td><td>2</td><td>$2,000</td><td class="cost-cell">$60,000</td></tr>
+                <tr><td><span class="lang-es">Técnicos (Eléctricista, Plomero, HVAC)</span><span class="lang-en">Technicians (Electrician, Plumber, HVAC)</span></td><td>15</td><td>$1,500</td><td class="cost-cell">$337,500</td></tr>
+                <tr><td><span class="lang-es">Jardineros y Paisajistas</span><span class="lang-en">Gardeners & Landscapers</span></td><td>12</td><td>$1,000</td><td class="cost-cell">$180,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Mantenimiento</span><span class="lang-en">Maintenance Subtotal</span></td><td>30</td><td>-</td><td class="cost-cell">$705,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Aviación -->
+        <h3><span class="lang-es">5.8. Aviación y Transporte</span><span class="lang-en">5.8. Aviation & Transport</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Coordinador de Vuelos</span><span class="lang-en">Flight Coordinator</span></td><td>1</td><td>$2,500</td><td class="cost-cell">$37,500</td></tr>
+                <tr><td><span class="lang-es">Personal de Tierra - Isla</span><span class="lang-en">Ground Staff - Island</span></td><td>3</td><td>$1,200</td><td class="cost-cell">$54,000</td></tr>
+                <tr><td><span class="lang-es">Personal de Tierra - Continente</span><span class="lang-en">Ground Staff - Mainland</span></td><td>2</td><td>$1,200</td><td class="cost-cell">$36,000</td></tr>
+                <tr><td><span class="lang-es">Conductores de Lanzadera</span><span class="lang-en">Shuttle Drivers</span></td><td>2</td><td>$1,000</td><td class="cost-cell">$30,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Aviación</span><span class="lang-en">Aviation Subtotal</span></td><td>8</td><td>-</td><td class="cost-cell">$180,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Seguridad -->
+        <h3><span class="lang-es">5.9. Seguridad</span><span class="lang-en">5.9. Security</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Director de Seguridad</span><span class="lang-en">Security Director</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Supervisores de Seguridad</span><span class="lang-en">Security Supervisors</span></td><td>3</td><td>$1,800</td><td class="cost-cell">$81,000</td></tr>
+                <tr><td><span class="lang-es">Oficiales de Seguridad (Guardias) - 24/7</span><span class="lang-en">Security Officers (Guards) - 24/7</span></td><td>20</td><td>$1,200</td><td class="cost-cell">$360,000</td></tr>
+                <tr><td><span class="lang-es">Oficial de Seguridad Cibernética</span><span class="lang-en">Cybersecurity Officer</span></td><td>1</td><td>$2,500</td><td class="cost-cell">$45,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Seguridad</span><span class="lang-en">Security Subtotal</span></td><td>25</td><td>-</td><td class="cost-cell">$531,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Limpieza y Residuos -->
+        <h3><span class="lang-es">5.10. Limpieza y Gestión de Residuos de la Isla</span><span class="lang-en">5.10. Island Cleaning & Waste Management</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Supervisor de Servicios Ambientales</span><span class="lang-en">Environmental Services Supervisor</span></td><td>1</td><td>$1,800</td><td class="cost-cell">$27,000</td></tr>
+                <tr><td><span class="lang-es">Técnico en Gestión de Residuos y Sostenibilidad</span><span class="lang-en">Waste Management & Sustainability Technician</span></td><td>1</td><td>$2,000</td><td class="cost-cell">$30,000</td></tr>
+                <tr><td><span class="lang-es">Operadores de Limpieza y Recogida</span><span class="lang-en">Cleaning and Collection Operators</span></td><td>8</td><td>$1,000</td><td class="cost-cell">$120,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Limpieza y Residuos</span><span class="lang-en">Cleaning & Waste Subtotal</span></td><td>10</td><td>-</td><td class="cost-cell">$177,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Recreación y Entretenimiento -->
+        <h3><span class="lang-es">5.11. Recreación y Entretenimiento</span><span class="lang-en">5.11. Recreation & Entertainment</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Director de Actividades y Entretenimiento</span><span class="lang-en">Director of Activities & Entertainment</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Coordinadores de Eventos y Excursiones</span><span class="lang-en">Events & Excursions Coordinators</span></td><td>3</td><td>$2,000</td><td class="cost-cell">$90,000</td></tr>
+                <tr><td><span class="lang-es">Guías Turísticos y de Naturaleza</span><span class="lang-en">Tour & Nature Guides</span></td><td>6</td><td>$1,800</td><td class="cost-cell">$162,000</td></tr>
+                <tr><td><span class="lang-es">Músicos / Artistas</span><span class="lang-en">Musicians / Artists</span></td><td>3</td><td>$1,500</td><td class="cost-cell">$67,500</td></tr>
+                <tr><td><span class="lang-es">Asistentes de Recreación</span><span class="lang-en">Recreation Assistants</span></td><td>5</td><td>$1,200</td><td class="cost-cell">$90,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Recreación y Entretenimiento</span><span class="lang-en">Recreation & Entertainment Subtotal</span></td><td>18</td><td>-</td><td class="cost-cell">$472,500</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Administración General -->
+        <h3><span class="lang-es">5.12. Administración General y Soporte</span><span class="lang-en">5.12. General Administration & Support</span></h3>
+        <table>
+            <thead><tr><th><span class="lang-es">Puesto / Categoría Profesional</span><span class="lang-en">Position / Professional Category</span></th><th><span class="lang-es">Cantidad</span><span class="lang-en">Quantity</span></th><th><span class="lang-es">Salario Bruto Mensual Estimado (USD)</span><span class="lang-en">Est. Gross Monthly Salary (USD)</span></th><th><span class="lang-es">Coste Bruto Anual Estimado (USD)</span><span class="lang-en">Est. Gross Annual Cost (USD)</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="lang-es">Gerente General</span><span class="lang-en">General Manager</span></td><td>1</td><td>$8,000</td><td class="cost-cell">$120,000</td></tr>
+                <tr><td><span class="lang-es">Gerente del Resort</span><span class="lang-en">Resort Manager</span></td><td>1</td><td>$5,000</td><td class="cost-cell">$75,000</td></tr>
+                <tr><td><span class="lang-es">Asistente Ejecutivo</span><span class="lang-en">Executive Assistant</span></td><td>2</td><td>$1,800</td><td class="cost-cell">$54,000</td></tr>
+                <tr><td><span class="lang-es">Director de Finanzas</span><span class="lang-en">Finance Director</span></td><td>1</td><td>$4,500</td><td class="cost-cell">$67,500</td></tr>
+                <tr><td><span class="lang-es">Contadores / Analistas Financieros</span><span class="lang-en">Accountants / Financial Analysts</span></td><td>3</td><td>$2,000</td><td class="cost-cell">$90,000</td></tr>
+                <tr><td><span class="lang-es">Director de RRHH</span><span class="lang-en">HR Director</span></td><td>1</td><td>$3,500</td><td class="cost-cell">$52,500</td></tr>
+                <tr><td><span class="lang-es">Especialistas en RRHH</span><span class="lang-en">HR Specialists (Recruiting, Payroll)</span></td><td>2</td><td>$1,800</td><td class="cost-cell">$54,000</td></tr>
+                <tr><td><span class="lang-es">Director de Compras</span><span class="lang-en">Purchasing Manager</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Director de Ventas y Marketing</span><span class="lang-en">Sales & Marketing Director</span></td><td>1</td><td>$4,000</td><td class="cost-cell">$60,000</td></tr>
+                <tr><td><span class="lang-es">Gerentes de Ventas / Eventos</span><span class="lang-en">Sales / Events Managers</span></td><td>2</td><td>$2,500</td><td class="cost-cell">$75,000</td></tr>
+                <tr><td><span class="lang-es">Especialista en Marketing Digital</span><span class="lang-en">Digital Marketing Specialist</span></td><td>1</td><td>$2,000</td><td class="cost-cell">$30,000</td></tr>
+                <tr><td><span class="lang-es">Director de TI</span><span class="lang-en">IT Manager</span></td><td>1</td><td>$3,000</td><td class="cost-cell">$45,000</td></tr>
+                <tr><td><span class="lang-es">Soporte Técnico (IT Support)</span><span class="lang-en">IT Support</span></td><td>2</td><td>$1,500</td><td class="cost-cell">$45,000</td></tr>
+                <tr class="total-row"><td><span class="lang-es">Subtotal Administración</span><span class="lang-en">Administration Subtotal</span></td><td>20</td><td>-</td><td class="cost-cell">$813,000</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Consideraciones Finales -->
+        <div class="disclaimer">
+            <h3><span class="lang-es">Consideraciones Clave y Próximos Pasos</span><span class="lang-en">Key Considerations & Next Steps</span></h3>
+            <ul>
+                <li><span class="lang-es"><strong>Salarios:</strong> Los salarios presentados son estimados basados en el mercado de lujo en Panamá. Deben ser validados y ajustados.</span><span class="lang-en"><strong>Salaries:</strong> The salaries presented are estimates based on luxury market in Panama. They must be validated and adjusted.</span></li>
+                <li><span class="lang-es"><strong>Cargas Sociales:</strong> Se ha aplicado un factor del 25% sobre el salario anual para representar las cargas sociales. Este porcentaje debe ser verificado con un asesor legal en Panamá.</span><span class="lang-en"><strong>Social Charges:</strong> A factor of 25% has been applied to annual salary to represent social charges. This percentage must be verified with a legal advisor in Panama.</span></li>
+                <li><span class="lang-es"><strong>Formación:</strong> Se debe presupuestar un fondo para la formación continua del personal, crucial para mantener los estándares de lujo.</span><span class="lang-en"><strong>Training:</strong> A budget must be allocated for the continuous training of staff, crucial for maintaining luxury standards.</span></li>
+                <li><span class="lang-es"><strong>Uniformes y Herramientas:</strong> El coste de uniformes, herramientas y equipos de trabajo no está incluido en esta proyección.</span><span class="lang-en"><strong>Uniforms & Tools:</strong> The cost of uniforms, tools, and work equipment is not included in this projection.</span></li>
+                <li><span class="lang-es"><strong>Vivienda de Personal:</strong> Dada la ubicación en una isla, considerar la provisión de alojamiento para el personal es un factor clave en la atracción y retención de talento.</span><span class="lang-en"><strong>Staff Housing:</strong> Given island location, providing staff housing is a key factor in attracting and retaining talent.</span></li>
+                <li><span class="lang-es"><strong>Gestión del Personal Estacional:</strong> Es fundamental desarrollar una estrategia robusta para la contratación, formación y gestión del gran volumen de personal estacional, asegurando la integración rápida y la calidad del servicio.</span><span class="lang-en"><strong>Seasonal Staff Management:</strong> It is essential to develop a robust strategy for hiring, training, and managing the large volume of seasonal staff, ensuring quick integration and service quality.</span></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer class="main-footer">
+        <p>Copyright 2025 Takyma Investment Pioneer</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const langToggle = document.getElementById('lang-toggle');
+            const body = document.body;
+
+            langToggle.addEventListener('click', function() {
+                body.classList.toggle('lang-en');
+                // Update button text
+                if (body.classList.contains('lang-en')) {
+                    langToggle.textContent = 'ES';
+                } else {
+                    langToggle.textContent = 'EN';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
